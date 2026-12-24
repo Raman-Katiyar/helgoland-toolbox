@@ -23,7 +23,9 @@ export class NotifierService {
     clearTimeout(this.notifierTimeout);
     const notifierElement = document.getElementById(ID);
     if (notifierElement) {
-      notifierElement.innerHTML = text;
+      // Notification text contains labels from remote sensor services,
+      // so it must never be parsed as HTML (XSS).
+      notifierElement.textContent = text;
       notifierElement.className = notifierElement.className.replace(
         'hide',
         'show',
